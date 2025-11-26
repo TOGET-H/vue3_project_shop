@@ -1,11 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1><el-button type="primary" plain>Primary</el-button></h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+   <el-button type="primary">Primary</el-button>
+<!-- 一级路由出口组件 -->
+  <router-view></router-view>
 </template>
 
 <style scoped></style>
