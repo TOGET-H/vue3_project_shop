@@ -1,18 +1,41 @@
 <script setup lang="ts">
-import { getCategoryFilterAPI } from '@/apis/category'
+import { getCategoryFilterAPI, getSubCategoryAPI } from '@/apis/category'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+
+import Goodsitem from "@/views/Home/components/Goodsitem.vue";
 const route = useRoute()
 const categoryData = ref({})
+
+
 const getcategoryDatarData = async () => {
   const res = await getCategoryFilterAPI(route.params.id)
   categoryData.value = res.result
-  console.log(res)
 }
+
 onMounted(() => {
   getcategoryDatarData()
 })
 
+const reqData = ref({
+  categoryId: route.params.id,
+  page: 1,
+  pageSize: 20,
+  sortField: 'publishTime'
+})
+
+
+const goodList = ref([])
+const geiGoodList = async () =>{
+  const res = await getSubCategoryAPI(reqData.value)
+  goodList.value = res.result
+
+  // console.log(goodList)
+}
+
+onMounted(() => {
+  geiGoodList()
+})
 
 
 </script>
@@ -36,6 +59,8 @@ onMounted(() => {
       </el-tabs>
       <div class="body">
          <!-- 商品列表-->
+          <Goodsitem v-for="item in goodList.items" :key="item.id" :good="item"  ></Goodsitem>
+
       </div>
     </div>
   </div>
