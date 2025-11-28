@@ -3,6 +3,7 @@ import Login from '@/views/Login/login-index.vue'
 import Layout from '@/views/Layout/out-index.vue'
 import Home from '@/views/Home/home-index.vue'
 import Category from '@/views/Category/category-index.vue'
+import SubCategory from '@/views/SubCategory/sub-index.vue'
 
 
 
@@ -20,6 +21,10 @@ const router = createRouter({
         {
           path: 'category/:id',
           component: Category
+        },
+        {
+          path: 'category/sub/:id',
+          component: SubCategory
         }
       ]
     },
@@ -28,6 +33,7 @@ const router = createRouter({
       component: Login
     },
   ],
+
 })
 
 export default router
