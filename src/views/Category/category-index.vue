@@ -5,34 +5,22 @@ import { useRoute } from "vue-router";
 import { watch } from "vue";
 import GoodsItem from "@/views/Home/components/Goodsitem.vue";
 
-const route = useRoute();
-const category = ref({});
 
-async function getCategory() {
-  const res = await geCategoryAPI(route.params.id);
-  category.value = res.result || {};
-}
 
 //banner
-import { getBannerAPI } from "@/apis/home";
-const bannerList = ref([]);
 
-const getbanner = async () => {
-  const res = await getBannerAPI({
-    distributionSite: "2",
-  });
-  bannerList.value = res.result || [];
-};
+import { useBanner } from "@/views/Category/composables/usebanner";
+const { bannerList } = useBanner();
 
-onMounted(() => {
-  getbanner();
-});
+//category
 
-onMounted(() => {
-  getCategory();
-});
+import { useCategory } from "@/views/Category/composables/useCategory";
+const { category, getCategory } = useCategory();
+  onMounted(() => {
+      getCategory();
+    });
 
-watch(() => route.params.id, getCategory);
+
 </script>
 
 <template>
