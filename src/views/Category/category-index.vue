@@ -1,30 +1,38 @@
 <script setup lang="ts">
-import { geCategoryAPI } from '@/apis/category'
-import { onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
-import { watch } from 'vue'
+import { geCategoryAPI } from "@/apis/category";
+import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
+import { watch } from "vue";
+import GoodsItem from "@/views/Home/components/Goodsitem.vue";
 
-
-
-const route = useRoute()
-const category = ref({})
-
+const route = useRoute();
+const category = ref({});
 
 async function getCategory() {
-  const res = await geCategoryAPI(route.params.id)
-  category.value = res.result || {}
+  const res = await geCategoryAPI(route.params.id);
+  category.value = res.result || {};
 }
 
+//banner
+import { getBannerAPI } from "@/apis/home";
+const bannerList = ref([]);
+
+const getbanner = async () => {
+  const res = await getBannerAPI({
+    distributionSite: "2",
+  });
+  bannerList.value = res.result || [];
+};
 
 onMounted(() => {
-  getCategory()
-})
+  getbanner();
+});
 
-watch(() => route.params.id, getCategory)
+onMounted(() => {
+  getCategory();
+});
 
-
-
-
+watch(() => route.params.id, getCategory);
 </script>
 
 <template>
@@ -34,8 +42,41 @@ watch(() => route.params.id, getCategory)
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-          <el-breadcrumb-item>{{category.name}}</el-breadcrumb-item>
+          <el-breadcrumb-item>{{ category.name }}</el-breadcrumb-item>
         </el-breadcrumb>
+      </div>
+
+      <!-- banner -->
+      <div class="home-banner">
+        <el-carousel height="500px">
+          <el-carousel-item v-for="item in bannerList" :key="item.id">
+            <img :src="item.imgUrl" alt="" />
+          </el-carousel-item>
+        </el-carousel>
+      </div>
+
+      <div class="sub-list">
+        <h3>全部分类</h3>
+        <ul>
+          <li v-for="i in category.children" :key="i.id">
+            <RouterLink to="/">
+              <img :src="i.picture" />
+              <p>{{ i.name }}</p>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+      <div
+        class="ref-goods"
+        v-for="item in category.children"
+        :key="item.id"
+      >
+        <div class="head">
+          <h3>- {{ item.name }}-</h3>
+        </div>
+        <div class="body">
+          <GoodsItem v-for="good in item.goods" :good="good" :key="good.id" />
+        </div>
       </div>
     </div>
   </div>
@@ -64,7 +105,6 @@ watch(() => route.params.id, getCategory)
       li {
         width: 168px;
         height: 160px;
-
 
         a {
           text-align: center;
@@ -118,6 +158,18 @@ watch(() => route.params.id, getCategory)
 
   .bread-container {
     padding: 25px 0;
+  }
+}
+
+.home-banner {
+  width: 1240px;
+  height: 500px;
+  margin: 0 auto;
+  z-index: 98;
+
+  img {
+    width: 100%;
+    height: 500px;
   }
 }
 </style>

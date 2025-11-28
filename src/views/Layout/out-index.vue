@@ -20,7 +20,7 @@ onMounted(() => {
   <LayoutFixed />
   <LayoutNav />
   <LayoutHeader />
-  <RouterView />
+  <RouterView :key="$route.fullPath" />
   <LayoutFooter />
 </template>
 
