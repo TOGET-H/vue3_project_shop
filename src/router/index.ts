@@ -4,7 +4,7 @@ import Layout from '@/views/Layout/out-index.vue'
 import Home from '@/views/Home/home-index.vue'
 import Category from '@/views/Category/category-index.vue'
 import SubCategory from '@/views/SubCategory/sub-index.vue'
-
+import Detail from '@/views/Detail/detail-index.vue'
 
 
 const router = createRouter({
@@ -25,6 +25,10 @@ const router = createRouter({
         {
           path: 'category/sub/:id',
           component: SubCategory
+        },
+        {
+          path: 'detail/:id',
+          component: Detail
         }
       ]
     },
@@ -33,6 +37,12 @@ const router = createRouter({
       component: Login
     },
   ],
+
+  scrollBehavior() {
+    return {
+      top: 0
+    }
+  }
 
 })
 
