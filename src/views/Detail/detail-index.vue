@@ -4,13 +4,21 @@ import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import imagesView from '@/components/images-view/index.vue'
 import detailHot from '@/views/Detail/components/detailHot.vue'
+import XtxSku from '@/components/XtxSku/index.vue'
 const goods = ref({})
 const route = useRoute()
 const getGoods = async () => {
   const res = await getdetailAPI(route.params.id)
+  console.log(res)
   goods.value = res.result
 }
 onMounted(() => getGoods())
+
+//sku
+
+const skuChange = (sku) => {
+  console.log(sku)
+}
 
 
 </script>
@@ -21,12 +29,12 @@ onMounted(() => getGoods())
       <div class="bread-container">
         <el-breadcrumb separator=">">
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-          <el-breadcrumb-item :to="{ path: `/category/${goods.categoryies?.[1].id}` }">
-            {{ goods.categoryies?.[1].name }}
+          <el-breadcrumb-item :to="{ path: `/category/${goods.categories?.[1].id}` }">
+            {{ goods.categories?.[1].name }}
           </el-breadcrumb-item>
-          <el-breadcrumb-item :to="{ path: `/category/sub/${goods.categoryies?.[0].id}` }">{{goods.categoryies?.[0].name}}
+          <el-breadcrumb-item :to="{ path: `/category/sub/${goods.categories?.[0].id}` }">{{goods.categories?.[0].name}}
           </el-breadcrumb-item>
-          <el-breadcrumb-item>抓绒保暖，毛毛虫子儿童运动鞋</el-breadcrumb-item>
+          <el-breadcrumb-item>{{goods.name}}</el-breadcrumb-item>
         </el-breadcrumb>
       </div>
       <!-- 商品信息 -->
@@ -35,7 +43,7 @@ onMounted(() => getGoods())
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <imagesView></imagesView>
+              <imagesView :imageList="goods.mainPictures" ></imagesView>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -84,6 +92,7 @@ onMounted(() => getGoods())
                 </dl>
               </div>
               <!-- sku组件 -->
+               <XtxSku :goods="goods" @change="skuChange" ></XtxSku>
 
               <!-- 数据组件 -->
 
