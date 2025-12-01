@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { loginAPI } from '@/apis/user'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/user'
 import 'element-plus/theme-chalk/el-message.css'
 // 表单数据对象
 const form = ref({
@@ -10,6 +11,7 @@ const form = ref({
   password: '123456',
   agree: true
 })
+const userStore = useUserStore()
 
 const router = useRouter()
 // 规则数据对象
@@ -41,8 +43,7 @@ const loginForm =  () => {
   if (valid) {
     console.log('表单校验通过')
     //TODO 登录逻辑
-   const res = await loginAPI({account, password})
-   console.log(res)
+    await userStore.getUserInfo({account, password})
    ElMessage({
     type:'success',
     message:'登录成功'
