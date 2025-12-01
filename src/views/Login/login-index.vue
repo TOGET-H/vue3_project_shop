@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { loginAPI } from '@/apis/user'
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import 'element-plus/theme-chalk/el-message.css'
 // 表单数据对象
 const form = ref({
-  account: '',
-  password: '',
+  account: 'xiaotuxian001',
+  password: '123456',
   agree: true
 })
 
+const router = useRouter()
 // 规则数据对象
 const rules = {
   account: [
@@ -31,10 +35,20 @@ const rules = {
 
 const formRef = ref(null)
 const loginForm =  () => {
+   const { account, password } = form.value
   console.log(formRef.value)
-  formRef.value.validate((valid) => {
+  formRef.value.validate(async (valid) => {
   if (valid) {
     console.log('表单校验通过')
+    //TODO 登录逻辑
+   const res = await loginAPI({account, password})
+   console.log(res)
+   ElMessage({
+    type:'success',
+    message:'登录成功'
+   })
+   router.replace({path:'/'})
+
   } else {
     console.log('表单校验不通过')
   }
