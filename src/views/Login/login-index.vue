@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { ElMessage } from 'element-plus'
 // 表单数据对象
 const form = ref({
   account: '',
@@ -26,6 +27,20 @@ const rules = {
   ]
 }
 
+//表单
+
+const formRef = ref(null)
+const loginForm =  () => {
+  console.log(formRef.value)
+  formRef.value.validate((valid) => {
+  if (valid) {
+    console.log('表单校验通过')
+  } else {
+    console.log('表单校验不通过')
+  }
+})
+}
+
 </script>
 
 
@@ -50,7 +65,7 @@ const rules = {
         </nav>
         <div class="account-box">
           <div class="form" >
-            <el-form  :model="form" :rules="rules" label-position="right" label-width="60px"
+            <el-form  ref="formRef" :model="form" :rules="rules" label-position="right" label-width="60px"
               status-icon>
               <el-form-item prop="account" label="账户">
                 <el-input v-model="form.account" />
@@ -63,7 +78,7 @@ const rules = {
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="loginForm">点击登录</el-button>
             </el-form>
           </div>
         </div>
