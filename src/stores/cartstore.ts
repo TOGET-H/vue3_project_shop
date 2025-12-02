@@ -1,5 +1,7 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+
+
 export const useCartStore =defineStore('cart', () => {
 const cartList = ref([])
 
@@ -27,10 +29,19 @@ const cartList = ref([])
     const item = cartList.value.findIndex((item) => skuId === item.skuId)
    cartList.value.splice(item, 1)
   }
+
+
+  //计算
+ const allcount = computed(()=>cartList.value.reduce((pre, cur) => pre + cur.count, 0))
+const allprice =  computed(()=>cartList.value.reduce((pre, cur) => pre + cur.count * cur.price, 0))
+
+
 return {
   cartList,
   addCart,
-  delCart
+  delCart,
+  allcount,
+  allprice
 }
 }
 ,
