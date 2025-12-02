@@ -4,10 +4,13 @@ import { componentPlugin } from '@/components'
 import App from './App.vue'
 import router from './router'
 import './styles/common.scss'
-
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { lazyPlugin } from './directives'
 
 
+
+const pinia = createPinia()
+pinia.use(piniaPluginPersistedstate)
 
 // 测试接口
 // import { getCat } from '@/apis/testAPI'
@@ -17,8 +20,7 @@ import { lazyPlugin } from './directives'
 // })
 
 const app = createApp(App)
-
-app.use(createPinia())
+app.use(pinia)
 app.use(router)
 app.use(lazyPlugin)
 app.use(componentPlugin)
