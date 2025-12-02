@@ -18,9 +18,19 @@ const cartList = ref([])
       cartList.value.push(goods)
     }
   }
+
+
+  const delCart = (skuId) => {
+    console.log('删除', skuId)
+    // 删除购物车操作
+    // 思路：通过匹配传递过来的商品对象中的skuId能不能在cartList中找到，找到了就是添加过
+    const item = cartList.value.findIndex((item) => skuId === item.skuId)
+   cartList.value.splice(item, 1)
+  }
 return {
   cartList,
-  addCart
+  addCart,
+  delCart
 }
 }
 ,
