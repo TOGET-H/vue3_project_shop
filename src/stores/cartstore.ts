@@ -36,12 +36,34 @@ const cartList = ref([])
 const allprice =  computed(()=>cartList.value.reduce((pre, cur) => pre + cur.count * cur.price, 0))
 
 
+//单选
+const singleCheck = (skuId,selected)=>{
+  console.log(skuId,selected)
+  // 思路：通过匹配传递过来的商品对象中的skuId能不能在cartList中找到，找到了就是添加过
+  const item = cartList.value.find((item) => skuId === item.skuId)
+  if (item) {
+    // 找到了
+    item.selected = selected
+  }
+}
+
+
+//全选
+const isAll = computed(()=>cartList.value.every((item) => item.selected))
+
+const allCheck = (selected)=>{
+  cartList.value.forEach((item) => item.selected = selected)
+}
+
 return {
   cartList,
   addCart,
   delCart,
   allcount,
-  allprice
+  allprice,
+  singleCheck,
+  isAll,
+  allCheck
 }
 }
 ,
