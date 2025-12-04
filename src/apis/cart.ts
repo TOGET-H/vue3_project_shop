@@ -17,3 +17,14 @@ export const findNewCartList = () => {
     url: '/member/cart',
   })
 }
+
+
+export const delCartAPI = (ids) => {
+  return http({
+    url: '/member/cart',
+    method: 'DELETE',
+    data: {
+      ids
+    }
+  })
+}
