@@ -83,6 +83,17 @@ const singleCheck = (skuId,selected)=>{
   }
 }
 
+//清除购物车
+const clearCart = async () => {
+  if(isLogin.value){
+    await delCartAPI(cartList.value.map((item) => item.skuId))
+    await getCartList()
+  }else{
+    cartList.value = []
+  }
+}
+
+
 
 //全选
 const isAll = computed(()=>cartList.value.every((item) => item.selected))
@@ -101,7 +112,9 @@ return {
   isAll,
   allCheck,
   selectedcount,
-  selectedprice
+  selectedprice,
+  clearCart,
+  getCartList
 }
 },
 {
