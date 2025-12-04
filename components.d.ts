@@ -31,6 +31,7 @@ declare module 'vue' {
     'ImagesView.vue': typeof import('./src/components/images-view.vue/index.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    UseCountDown: typeof import('./src/components/time/useCountDown.vue')['default']
     XtxSku: typeof import('./src/components/XtxSku/index.vue')['default']
   }
   export interface GlobalDirectives {
