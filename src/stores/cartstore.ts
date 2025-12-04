@@ -36,6 +36,11 @@ const cartList = ref([])
 const allprice =  computed(()=>cartList.value.reduce((pre, cur) => pre + cur.count * cur.price, 0))
 
 
+const selectedcount = computed(()=> cartList.value.filter((item) => item.selected).reduce((pre, cur) => pre + cur.count, 0))
+const selectedprice = computed(()=> cartList.value.filter((item) => item.selected).reduce((pre, cur) => pre + cur.count * cur.price, 0))
+
+
+
 //单选
 const singleCheck = (skuId,selected)=>{
   console.log(skuId,selected)
@@ -63,7 +68,9 @@ return {
   allprice,
   singleCheck,
   isAll,
-  allCheck
+  allCheck,
+  selectedcount,
+  selectedprice
 }
 }
 ,
