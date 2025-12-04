@@ -6,6 +6,7 @@ import Category from '@/views/Category/category-index.vue'
 import SubCategory from '@/views/SubCategory/sub-index.vue'
 import Detail from '@/views/Detail/detail-index.vue'
 import CartList from '@/views/CartList/cart-index.vue'
+import CheckOut from '@/views/CheckOut/checkout-index.vue'
 
 
 const router = createRouter({
@@ -34,6 +35,10 @@ const router = createRouter({
         {
           path: 'cartlist',
           component: CartList
+        },
+        {
+          path: 'checkout',
+          component: CheckOut
         },
       ]
     },
